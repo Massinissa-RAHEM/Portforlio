@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Massinissa Rahem — Ingénieur Réseaux & Sécurité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #08091A;
+    --bg2:       #0D1128;
+    --bg3:       #111830;
+    --cyan:      #00D4FF;
+    --cyan-dim:  #00D4FF33;
+    --cyan-mid:  #00D4FF88;
+    --white:     #EEF2FF;
+    --muted:     #7B8AB8;
+    --border:    #1E2A4A;
+    --green:     #39FF8F;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(8,9,26,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--cyan); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.85rem; text-decoration: none;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 1px; background: var(--cyan);
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1.2rem;
+  }
+  h1 span { color: var(--cyan); }
+  .hero-desc {
+    color: var(--muted); font-size: 1rem; max-width: 480px;
+    line-height: 1.75; margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; padding: 0.75rem 1.8rem;
+    background: var(--cyan); color: #08091A;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.04em; text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    display: inline-block; padding: 0.75rem 1.8rem;
+    border: 1px solid var(--border); color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 0.88rem;
+    letter-spacing: 0.04em; text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Terminal */
+  .terminal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 60px rgba(0,212,255,0.08);
+  }
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 0.7rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FEBC2E; }
+  .dot-g { background: #28C840; }
+  .terminal-title { margin-left: auto; font-size: 0.7rem; color: var(--muted); }
+  .terminal-body { padding: 1.4rem 1.4rem; font-size: 0.78rem; line-height: 2; }
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: var(--white); }
+  .t-key { color: var(--cyan); }
+  .t-val { color: #B8C9FF; }
+  .t-comment { color: var(--muted); }
+  .cursor {
+    display: inline-block; width: 8px; height: 14px;
+    background: var(--cyan); vertical-align: middle;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Background glow */
+  .hero-glow {
+    position: absolute; top: 20%; right: 0;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 3rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--cyan); letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; letter-spacing: -0.01em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p {
+    color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; font-size: 0.97rem;
+  }
+  .stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap; }
+  .stat { border-left: 2px solid var(--cyan); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--cyan); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .langs { display: flex; flex-direction: column; gap: 1rem; }
+  .lang-item { }
+  .lang-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem; }
+  .lang-bar { height: 3px; background: var(--border); border-radius: 2px; }
+  .lang-fill { height: 100%; background: var(--cyan); border-radius: 2px; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 1.5rem; position: relative; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--cyan);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform .3s;
+  }
+  .skill-card:hover::before { transform: scaleY(1); }
+  .skill-card:hover { border-color: var(--cyan-mid); transform: translateY(-2px); }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .skill-cat {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem; color: var(--cyan); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .skill-list {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--muted);
+    line-height: 1.9;
+  }
+  .skill-list span { color: var(--white); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; }
+  .tl-item + .tl-item { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted); padding-top: 0.2rem;
+    line-height: 1.5;
+  }
+  .tl-date strong { display: block; color: var(--cyan); font-size: 0.8rem; margin-bottom: 0.2rem; }
+  .tl-content {}
+  .tl-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem;
+  }
+  .tl-role { font-size: 0.85rem; color: var(--cyan); margin-bottom: 0.8rem; }
+  .tl-bullets { list-style: none; padding: 0; }
+  .tl-bullets li {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.75;
+    padding-left: 1.2rem; position: relative; margin-bottom: 0.3rem;
+  }
+  .tl-bullets li::before {
+    content: '›'; position: absolute; left: 0; color: var(--cyan);
+  }
+
+  /* ── PROJECT ── */
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .project-card::after {
+    content: ''; position: absolute; top: -50%; right: -50%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.04), transparent);
+    pointer-events: none;
+  }
+  .project-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem; border: 1px solid var(--cyan-mid);
+    color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .project-desc { color: var(--muted); font-size: 0.93rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; background: var(--bg3);
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 0.2rem 0.6rem; letter-spacing: 0.05em;
+  }
+
+  /* ── CERTS ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .cert-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 1.4rem;
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: var(--cyan); }
+  .cert-platform {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--cyan); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .cert-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; }
+  .cert-badge { margin-top: 0.8rem; font-size: 0.75rem; color: var(--muted); }
+
+  /* ── EDU ── */
+  #education { background: var(--bg2); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .edu-card {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--cyan); margin-bottom: 0.5rem;
+  }
+  .edu-degree {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem;
+  }
+  .edu-school { font-size: 0.83rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center; padding: 5rem 3rem 6rem;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  #contact h2 { margin-bottom: 0.8rem; }
+  #contact p { color: var(--muted); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--border);
+    padding: 0.65rem 1.2rem;
+    transition: color .2s, border-color .2s;
+  }
+  .contact-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MR<span style="color:var(--muted)">_</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#project">Projet</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid" style="max-width:1200px;margin:0 auto;width:100%">
+    <div>
+      <div class="hero-eyebrow">Blue Team · SOC · Infrastructure</div>
+      <h1>Massinissa<br><span>Rahem</span></h1>
+      <p class="hero-desc">Ingénieur Réseaux & Sécurité passionné par la cyberdéfense, la supervision et les environnements techniques complexes. Actuellement en alternance à l'APEC, en Master Cybersécurité à HETIC Paris.</p>
+      <div class="hero-ctas">
+        <a href="mailto:rahemmassinissa@gmail.com" class="btn-primary">Me contacter</a>
+        <a href="https://www.linkedin.com/in/massinissa-rahem-247738221/" target="_blank" class="btn-ghost">LinkedIn →</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">massinissa@soc:~</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">massinissa@soc</span><span class="t-comment">:~$</span> <span class="t-cmd">whoami --verbose</span></div>
+        <br>
+        <div><span class="t-key">name</span>        <span class="t-val">Massinissa Rahem</span></div>
+        <div><span class="t-key">role</span>        <span class="t-val">Ingénieur Réseaux & Sécurité</span></div>
+        <div><span class="t-key">location</span>    <span class="t-val">Paris, France</span></div>
+        <div><span class="t-key">status</span>      <span class="t-val" style="color:var(--green)">● Alternance APEC</span></div>
+        <br>
+        <div><span class="t-key">focus</span>       <span class="t-val">Blue Team / SOC / SIEM</span></div>
+        <div><span class="t-key">certs</span>       <span class="t-val">TryHackMe Top 1% · HTB CDSA</span></div>
+        <br>
+        <div><span class="t-prompt">massinissa@soc</span><span class="t-comment">:~$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Profil</div>
+    <h2>À propos</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Ingénieur en cybersécurité, je me spécialise dans la Blue Team et la défense des systèmes d'information. Mon approche combine rigueur technique et vision système : de la configuration réseau à la détection d'intrusions, en passant par le déploiement d'infrastructures complexes.</p>
+        <p>Actuellement en alternance chez l'APEC, je gère au quotidien des équipements Cisco, des pare-feux Check Point, des solutions EDR et des outils de surveillance de vulnérabilités comme XM Cyber et Cyberwatch.</p>
+        <p>En parallèle, je suis responsable technique d'une partie du projet STANLEY à HETIC, où j'ai conçu et déployé une infrastructure Cyber Range complète sur machines réelles.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">ans d'expérience</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Top 1%</div>
+            <div class="stat-label">TryHackMe</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">expériences</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:1.5rem">
+          <div class="section-label" style="font-size:0.68rem">Langues</div>
+        </div>
+        <div class="langs">
+          <div class="lang-item">
+            <div class="lang-header"><span>Français</span><span style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:0.75rem">Natif</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header"><span>Anglais</span><span style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:0.75rem">Professionnel</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <div class="section-label" style="font-size:0.68rem;margin-bottom:1rem">Centres d'intérêt</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+            <span class="pill">⚽ Football</span>
+            <span class="pill">🏃 Course</span>
+            <span class="pill">💪 Musculation</span>
+            <span class="pill">✈️ Voyages</span>
+            <span class="pill">🎬 Cinéma</span>
+            <span class="pill">🚩 CTF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Stack technique</div>
+    <h2>Compétences</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🔐</div>
+        <div class="skill-cat">Cybersécurité</div>
+        <div class="skill-list">
+          <span>Nessus</span> · <span>Nmap</span> · <span>OpenVAS</span><br>
+          <span>Wazuh</span> · <span>Snort</span> · <span>Suricata</span><br>
+          <span>Fail2ban</span> · <span>Burp Suite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛡️</div>
+        <div class="skill-cat">Firewall & Réseau</div>
+        <div class="skill-list">
+          <span>Check Point</span> · <span>pfSense</span> · <span>Fortinet</span><br>
+          <span>Cisco ASA</span> · <span>iptables</span><br>
+          <span>VLAN</span> · <span>VPN</span> · <span>OSPF</span> · <span>BGP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-cat">SIEM & Monitoring</div>
+        <div class="skill-list">
+          <span>Splunk</span> · <span>ELK Stack</span><br>
+          <span>Prometheus</span> · <span>Grafana</span><br>
+          <span>TIG Stack</span> · <span>XM Cyber</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-cat">Cloud & Virtualisation</div>
+        <div class="skill-list">
+          <span>OpenStack</span> · <span>VMware</span> · <span>vSphere</span><br>
+          <span>Proxmox</span> · <span>VirtualBox</span><br>
+          <span>Kubernetes</span> · <span>Docker</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-cat">DevOps & Systèmes</div>
+        <div class="skill-list">
+          <span>Ansible</span> · <span>Jenkins</span> · <span>Git</span><br>
+          <span>Linux</span> (Debian, Ubuntu, Kali)<br>
+          <span>Windows Server</span> · <span>Active Directory</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-cat">Langages & Bases</div>
+        <div class="skill-list">
+          <span>Python</span> · <span>Bash</span> · <span>PowerShell</span><br>
+          <span>Java</span> · <span>C</span><br>
+          <span>SQL</span> · <span>PostgreSQL</span> · <span>MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Parcours</div>
+    <h2>Expériences</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <strong>Oct. 2024 → Présent</strong>
+          Alternance
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">APEC — Association Pour l'Emploi des Cadres</div>
+          <div class="tl-role">Administrateur Réseau & Sécurité</div>
+          <ul class="tl-bullets">
+            <li>Administration d'équipements Cisco : VLAN, routage, segmentation réseau</li>
+            <li>Gestion des pare-feux et VPN Check Point pour la sécurisation des flux</li>
+            <li>Surveillance de la posture via XM Cyber et Cyberwatch (vulnérabilités, chemins d'attaque)</li>
+            <li>Supervision EDR pour la détection et la réponse aux incidents sur endpoints</li>
+            <li>Analyse des logs réseau, investigation des anomalies et actions correctives</li>
+            <li>Déploiement et maintenance des infrastructures Wi-Fi</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <strong>Avr. → Août 2024</strong>
+          Stage
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">Caplogy</div>
+          <div class="tl-role">Stagiaire Cybersécurité</div>
+          <ul class="tl-bullets">
+            <li>Analyse de données sur cyberattaques et mise en place de modèles de prédiction</li>
+            <li>Évaluation des performances et optimisation des modèles ML</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <strong>Fév. → Juin 2023</strong>
+          Stage
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">Banque CNEP</div>
+          <div class="tl-role">Stagiaire Cybersécurité</div>
+          <ul class="tl-bullets">
+            <li>Mise en place d'un pare-feu open source pfSense</li>
+            <li>Configuration de Windows Server, Exchange et Radius</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <strong>Nov. 2022 → Jan. 2023</strong>
+          Stage
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">DMC DIVINDUS</div>
+          <div class="tl-role">Stagiaire Réseau Informatique</div>
+          <ul class="tl-bullets">
+            <li>Initialisation et maintenance du réseau d'entreprise</li>
+            <li>Consolidation des systèmes d'exploitation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <strong>2022 → Présent</strong>
+          Activité continue
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">TryHackMe / Hack The Box</div>
+          <div class="tl-role">CTF Player — Top 1% THM</div>
+          <ul class="tl-bullets">
+            <li>Formation pratique SOC et détection d'intrusions</li>
+            <li>Tests d'intrusion, Nmap, Burp Suite, pare-feux Linux</li>
+            <li>Administration Active Directory et systèmes Linux</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="container">
+    <div class="section-label">Projet phare</div>
+    <h2>Réalisations</h2>
+    <div class="project-card">
+      <span class="project-tag">Infrastructure réelle · Projet HETIC</span>
+      <div class="project-name">Infrastructure Cyber Range Sécurisée</div>
+      <p class="project-desc">Conception et déploiement d'une infrastructure complète sur machines physiques, intégrant orchestration haute disponibilité, supervision de sécurité et gestion de workloads HPC/IA — avec conformité RGPD et sauvegardes chiffrées.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+        <div>
+          <div style="font-size:0.72rem;color:var(--cyan);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;margin-bottom:0.6rem;text-transform:uppercase">Infrastructure</div>
+          <ul class="tl-bullets" style="color:var(--muted);font-size:0.85rem">
+            <li>Kubernetes HA · OpenStack · Ansible</li>
+            <li>IDS/IPS · VPN · IAM</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--cyan);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;margin-bottom:0.6rem;text-transform:uppercase">Supervision</div>
+          <ul class="tl-bullets" style="color:var(--muted);font-size:0.85rem">
+            <li>SIEM Wazuh + ELK Stack</li>
+            <li>Prometheus · Grafana</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--cyan);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;margin-bottom:0.6rem;text-transform:uppercase">CI/CD & HPC</div>
+          <ul class="tl-bullets" style="color:var(--muted);font-size:0.85rem">
+            <li>Pipeline Jenkins</li>
+            <li>SLURM · TensorFlow · PyTorch</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--cyan);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;margin-bottom:0.6rem;text-transform:uppercase">Conformité</div>
+          <ul class="tl-bullets" style="color:var(--muted);font-size:0.85rem">
+            <li>Sauvegardes chiffrées</li>
+            <li>Conformité RGPD</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tech-pills">
+        <span class="pill">Kubernetes</span>
+        <span class="pill">OpenStack</span>
+        <span class="pill">Ansible</span>
+        <span class="pill">Wazuh</span>
+        <span class="pill">ELK</span>
+        <span class="pill">Jenkins</span>
+        <span class="pill">Prometheus</span>
+        <span class="pill">Grafana</span>
+        <span class="pill">SLURM</span>
+        <span class="pill">TensorFlow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-label">Certifications</div>
+    <h2>Reconnaissances</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-platform">TryHackMe</div>
+        <div class="cert-name">Jr Penetration Tester</div>
+        <div class="cert-badge" style="color:var(--green)">★ Top 1% mondial</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-platform">TryHackMe</div>
+        <div class="cert-name">Ingénieur en Sécurité</div>
+        <div class="cert-badge">Parcours complet</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-platform">HackTheBox</div>
+        <div class="cert-name">CDSA</div>
+        <div class="cert-badge">Certified Defensive Security Analyst · SOC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Formation</div>
+    <h2>Parcours académique</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2024 — 2026</div>
+        <div class="edu-degree">Master Cybersécurité</div>
+        <div class="edu-school">HETIC Paris — France</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2023 — 2024</div>
+        <div class="edu-degree">Master 1 — Manageur Cybersécurité</div>
+        <div class="edu-school">ECE Paris — France</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021 — 2023</div>
+        <div class="edu-degree">Master 2 — Réseaux, Mobilités & Systèmes Embarqués</div>
+        <div class="edu-school">UMMTO Tizi Ouzou — Algérie</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2018 — 2021</div>
+        <div class="edu-degree">Licence Informatique</div>
+        <div class="edu-school">UMMTO Tizi Ouzou — Algérie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;margin-bottom:1rem">Contact</div>
+    <h2>Travaillons ensemble</h2>
+    <p>Disponible pour des opportunités en cybersécurité, Blue Team et administration réseau. N'hésitez pas à me contacter.</p>
+    <div class="contact-links">
+      <a href="mailto:rahemmassinissa@gmail.com" class="contact-link">
+        ✉ rahemmassinissa@gmail.com
+      </a>
+      <a href="tel:+33743154092" class="contact-link">
+        📞 +33 7 43 15 40 92
+      </a>
+      <a href="https://www.linkedin.com/in/massinissa-rahem-247738221/" target="_blank" class="contact-link">
+        in LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--cyan)">massinissa@portfolio</span><span style="color:var(--muted)">:~$</span> echo "Conçu avec soin · 2026"
+</footer>
+
+</body>
+</html>
